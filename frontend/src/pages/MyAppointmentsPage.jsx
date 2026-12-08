@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import AppointmentCard from '../components/AppointmentCard';
 import { useAuth } from '../context/AuthContext';
 import { apiRequest } from '../services/api';
@@ -88,12 +88,71 @@ function MyAppointmentsPage() {
       (visitTypeFilter === 'All' || a.visitType === visitTypeFilter)
   );
 
+  // Derived summary counts for interactive stat cards
+  const totalCount = appointments.length;
+  const bookedCount = appointments.filter((a) => a.status === 'booked').length;
+  const completedCount = appointments.filter(
+    (a) => a.status === 'completed'
+  ).length;
+  const cancelledCount = appointments.filter(
+    (a) => a.status === 'cancelled'
+  ).length;
+
+  const hasActiveFilter =
+    statusFilter !== 'All' || visitTypeFilter !== 'All';
+
   return (
     <div>
       <div className="page-header">
-        <h1>My Appointments</h1>
-        <p>Track your upcoming and past clinic visits.</p>
+        <div>
+          <h1>My Appointments</h1>
+          <p>Track your upcoming and past clinic visits.</p>
+        </div>
+        <Link to="/book" className="btn btn-primary">
+          + Book New Appointment
+        </Link>
       </div>
+
+      {!loading && !error && (
+        <div className="stats-grid">
+          <button
+            type="button"
+            className={`stat-card ${statusFilter === 'All' ? 'active' : ''}`}
+            onClick={() => setStatusFilter('All')}
+          >
+            <div className="stat-label">Total</div>
+            <div className="stat-value">{totalCount}</div>
+          </button>
+          <button
+            type="button"
+            className={`stat-card ${statusFilter === 'booked' ? 'active' : ''}`}
+            onClick={() => setStatusFilter('booked')}
+          >
+            <div className="stat-label">Booked</div>
+            <div className="stat-value">{bookedCount}</div>
+          </button>
+          <button
+            type="button"
+            className={`stat-card ${
+              statusFilter === 'completed' ? 'active' : ''
+            }`}
+            onClick={() => setStatusFilter('completed')}
+          >
+            <div className="stat-label">Completed</div>
+            <div className="stat-value">{completedCount}</div>
+          </button>
+          <button
+            type="button"
+            className={`stat-card ${
+              statusFilter === 'cancelled' ? 'active' : ''
+            }`}
+            onClick={() => setStatusFilter('cancelled')}
+          >
+            <div className="stat-label">Cancelled</div>
+            <div className="stat-value">{cancelledCount}</div>
+          </button>
+        </div>
+      )}
 
       <div className="filters-bar">
         <div className="filter-item">
@@ -127,6 +186,19 @@ function MyAppointmentsPage() {
             ))}
           </select>
         </div>
+
+        {hasActiveFilter && (
+          <button
+            type="button"
+            className="btn btn-outline"
+            onClick={() => {
+              setStatusFilter('All');
+              setVisitTypeFilter('All');
+            }}
+          >
+            Reset Filters
+          </button>
+        )}
       </div>
 
       {loading && <div className="empty-state">Loading your appointments...</div>}
@@ -134,7 +206,14 @@ function MyAppointmentsPage() {
       {!loading && error && <div className="alert alert-error">{error}</div>}
 
       {!loading && !error && filteredAppointments.length === 0 && (
-        <div className="empty-state">No appointments found matching your filters.</div>
+        <div className="empty-state">
+          <p style={{ marginBottom: '12px' }}>
+            No appointments found matching your filters.
+          </p>
+          <Link to="/book" className="btn btn-primary">
+            Book Your First Visit
+          </Link>
+        </div>
       )}
 
       {!loading && !error && filteredAppointments.length > 0 && (

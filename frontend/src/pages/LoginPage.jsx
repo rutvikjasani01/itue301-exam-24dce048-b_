@@ -11,6 +11,7 @@ function LoginPage() {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [showPassword, setShowPassword] = useState(false);
   const [phone, setPhone] = useState('');
   const [error, setError] = useState('');
   const [submitting, setSubmitting] = useState(false);
@@ -53,9 +54,11 @@ function LoginPage() {
 
   return (
     <div className="card form-card">
-      <div className="page-header">
-        <h1>{mode === 'login' ? 'Sign In to MediSlot' : 'Patient Registration'}</h1>
-        <p>Book and manage your clinic appointments online.</p>
+      <div className="page-header" style={{ marginBottom: '16px' }}>
+        <div>
+          <h1>{mode === 'login' ? 'Sign In to MediSlot' : 'Patient Registration'}</h1>
+          <p>Book and manage your clinic appointments online.</p>
+        </div>
       </div>
 
       <div className="tabs">
@@ -114,15 +117,24 @@ function LoginPage() {
 
         <div className="form-group">
           <label htmlFor="password">Password</label>
-          <input
-            id="password"
-            type="password"
-            className="form-control"
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            placeholder="Minimum 6 characters"
-            required
-          />
+          <div className="password-wrapper">
+            <input
+              id="password"
+              type={showPassword ? 'text' : 'password'}
+              className="form-control"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              placeholder="Minimum 6 characters"
+              required
+            />
+            <button
+              type="button"
+              className="password-toggle"
+              onClick={() => setShowPassword((prev) => !prev)}
+            >
+              {showPassword ? 'Hide' : 'Show'}
+            </button>
+          </div>
         </div>
 
         {mode === 'register' && (

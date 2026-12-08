@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { apiRequest } from '../services/api';
 
@@ -92,13 +93,30 @@ function BookAppointmentPage() {
 
   return (
     <div className="card form-card">
-      <div className="page-header">
-        <h1>Book Appointment</h1>
-        <p>Select a doctor, date, time slot, and visit type.</p>
+      <div className="page-header" style={{ marginBottom: '16px' }}>
+        <div>
+          <h1>Book Appointment</h1>
+          <p>Select a doctor, date, time slot, and visit type.</p>
+        </div>
       </div>
 
       {error && <div className="alert alert-error">{error}</div>}
-      {confirmation && <div className="alert alert-success">{confirmation}</div>}
+      {confirmation && (
+        <div className="alert alert-success">
+          <div>{confirmation}</div>
+          <Link
+            to="/my-appointments"
+            style={{
+              display: 'inline-block',
+              marginTop: '6px',
+              fontWeight: 700,
+              textDecoration: 'underline',
+            }}
+          >
+            View in My Appointments →
+          </Link>
+        </div>
+      )}
 
       <form onSubmit={handleSubmit}>
         <div className="form-group">
@@ -123,6 +141,22 @@ function BookAppointmentPage() {
               </option>
             ))}
           </select>
+
+          {selectedDoctor && (
+            <div className="doctor-preview">
+              <span>
+                <strong>{selectedDoctor.specialization}</strong> · Base Fee: ₹
+                {selectedDoctor.consultationFee}
+              </span>
+              <span
+                className={`availability-pill ${
+                  selectedDoctor.isAvailable ? 'open' : 'closed'
+                }`}
+              >
+                {selectedDoctor.isAvailable ? 'Available' : 'Unavailable'}
+              </span>
+            </div>
+          )}
         </div>
 
         <div className="form-group">
@@ -139,26 +173,29 @@ function BookAppointmentPage() {
         </div>
 
         <div className="form-group">
-          <label htmlFor="timeSlot">Time Slot</label>
-          <select
-            id="timeSlot"
-            className="form-control"
-            value={timeSlot}
-            onChange={(e) => setTimeSlot(e.target.value)}
-            required
-          >
+          <label>Time Slot</label>
+          <div className="slot-grid">
             {TIME_SLOTS.map((slot) => (
-              <option key={slot} value={slot}>
+              <button
+                key={slot}
+                type="button"
+                className={`slot-pill ${timeSlot === slot ? 'selected' : ''}`}
+                onClick={() => setTimeSlot(slot)}
+              >
                 {slot}
-              </option>
+              </button>
             ))}
-          </select>
+          </div>
         </div>
 
         <div className="form-group">
           <label>Visit Type</label>
-          <div className="radio-group">
-            <label className="radio-option">
+          <div className="visit-type-grid">
+            <label
+              className={`visit-card ${
+                visitType === 'in-person' ? 'selected' : ''
+              }`}
+            >
               <input
                 type="radio"
                 name="visitType"
@@ -166,9 +203,16 @@ function BookAppointmentPage() {
                 checked={visitType === 'in-person'}
                 onChange={(e) => setVisitType(e.target.value)}
               />
-              In-person (100% fee)
+              <div>
+                <strong>In-person</strong>
+                <div style={{ fontSize: '0.78rem', color: '#525252' }}>
+                  100% clinic fee
+                </div>
+              </div>
             </label>
-            <label className="radio-option">
+            <label
+              className={`visit-card ${visitType === 'video' ? 'selected' : ''}`}
+            >
               <input
                 type="radio"
                 name="visitType"
@@ -176,12 +220,22 @@ function BookAppointmentPage() {
                 checked={visitType === 'video'}
                 onChange={(e) => setVisitType(e.target.value)}
               />
-              Video (80% fee)
+              <div>
+                <strong>Video</strong>
+                <div style={{ fontSize: '0.78rem', color: '#525252' }}>
+                  20% discount (80%)
+                </div>
+              </div>
             </label>
           </div>
         </div>
 
-        <div className="fee-summary">Payable fee: ₹{payableFee}</div>
+        <div className="fee-summary">
+          <span>Payable fee: ₹{payableFee}</span>
+          <span className="fee-note">
+            {visitType === 'video' ? '80% video rate' : 'Standard rate'}
+          </span>
+        </div>
 
         <button
           type="submit"

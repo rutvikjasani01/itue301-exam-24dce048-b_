@@ -15,6 +15,7 @@ function NavBar() {
     <nav className="navbar">
       <div className="navbar-inner">
         <Link to={token ? '/my-appointments' : '/'} className="navbar-brand">
+          <span className="brand-dot" />
           MediSlot Clinic
         </Link>
 
