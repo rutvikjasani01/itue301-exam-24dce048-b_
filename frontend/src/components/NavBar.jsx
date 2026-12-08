@@ -12,62 +12,78 @@ function NavBar() {
   };
 
   return (
-    <nav className="navbar">
-      <div className="navbar-inner">
-        <Link to={token ? '/my-appointments' : '/'} className="navbar-brand">
+    <aside className="sidebar">
+      <div className="sidebar-top">
+        <Link to={token ? '/my-appointments' : '/'} className="sidebar-brand">
           <span className="brand-cross">+</span>
-          MediSlot Clinic
+          <div>
+            <div className="brand-title">MediSlot</div>
+            <div className="brand-sub">OPD Desk</div>
+          </div>
         </Link>
 
-        <div className="navbar-links">
+        <nav className="sidebar-nav">
           {!token ? (
             <Link
               to="/"
-              className={`nav-link ${location.pathname === '/' ? 'active' : ''}`}
+              className={`side-link ${location.pathname === '/' ? 'active' : ''}`}
             >
-              Patient &amp; Doctor Portal
+              Portal Sign In
             </Link>
           ) : (
             <>
               <Link
-                to="/book"
-                className={`nav-link ${location.pathname === '/book' ? 'active' : ''}`}
-              >
-                Book Visit
-              </Link>
-              <Link
                 to="/my-appointments"
-                className={`nav-link ${
+                className={`side-link ${
                   location.pathname === '/my-appointments' ? 'active' : ''
                 }`}
               >
                 My Appointments
               </Link>
+              <Link
+                to="/book"
+                className={`side-link ${
+                  location.pathname === '/book' ? 'active' : ''
+                }`}
+              >
+                Book a Slot
+              </Link>
               {role === 'doctor' && (
                 <Link
                   to="/doctor"
-                  className={`nav-link ${
+                  className={`side-link ${
                     location.pathname === '/doctor' ? 'active' : ''
                   }`}
                 >
                   Doctor Panel
                 </Link>
               )}
-              <span className="nav-user">
-                {user?.name} · {role}
-              </span>
-              <button
-                type="button"
-                className="nav-logout"
-                onClick={handleLogout}
-              >
-                Logout
-              </button>
             </>
           )}
-        </div>
+        </nav>
       </div>
-    </nav>
+
+      {token && (
+        <div className="sidebar-footer">
+          <div className="user-badge">
+            <div className="user-avatar">
+              {(user?.name || 'U').charAt(0).toUpperCase()}
+            </div>
+            <div>
+              <div className="user-name">{user?.name}</div>
+              <div className="user-role">{role}</div>
+            </div>
+          </div>
+          <button
+            type="button"
+            className="side-logout"
+            onClick={handleLogout}
+          >
+            Sign Out
+          </button>
+        </div>
+      )}
+    </aside>
   );
 }
 
