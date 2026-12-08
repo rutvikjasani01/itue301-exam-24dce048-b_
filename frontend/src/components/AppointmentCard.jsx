@@ -29,7 +29,10 @@ function AppointmentCard({
   const badgeColor = STATUS_COLORS[status] || '#6f6f6f';
 
   return (
-    <div className="appointment-card">
+    <div
+      className="appointment-card"
+      style={{ borderLeftColor: badgeColor }}
+    >
       <div className="appointment-card-header">
         <div>
           <div className="appointment-no">{appointmentNo}</div>

@@ -15,7 +15,7 @@ function NavBar() {
     <nav className="navbar">
       <div className="navbar-inner">
         <Link to={token ? '/my-appointments' : '/'} className="navbar-brand">
-          <span className="brand-dot" />
+          <span className="brand-cross">+</span>
           MediSlot Clinic
         </Link>
 
@@ -25,7 +25,7 @@ function NavBar() {
               to="/"
               className={`nav-link ${location.pathname === '/' ? 'active' : ''}`}
             >
-              Login
+              Patient &amp; Doctor Portal
             </Link>
           ) : (
             <>
@@ -33,7 +33,7 @@ function NavBar() {
                 to="/book"
                 className={`nav-link ${location.pathname === '/book' ? 'active' : ''}`}
               >
-                Book Appointment
+                Book Visit
               </Link>
               <Link
                 to="/my-appointments"
@@ -54,11 +54,11 @@ function NavBar() {
                 </Link>
               )}
               <span className="nav-user">
-                {user?.name} ({role})
+                {user?.name} · {role}
               </span>
               <button
                 type="button"
-                className="btn btn-outline"
+                className="nav-logout"
                 onClick={handleLogout}
               >
                 Logout
