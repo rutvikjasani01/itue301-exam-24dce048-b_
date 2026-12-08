@@ -27,40 +27,47 @@ function AppointmentCard({
   onCancel,
 }) {
   const badgeColor = STATUS_COLORS[status] || '#6f6f6f';
-  const formattedDate = formatDate(date);
 
   return (
-    <article
-      className="visit-ticket"
-      style={{ borderLeftColor: badgeColor }}
-    >
-      <div className="ticket-time-col">
-        <div className="ticket-slot">{timeSlot}</div>
-        <div className="ticket-date">{formattedDate}</div>
-        <div className="ticket-no">{appointmentNo}</div>
+    <article className="clinic-slip">
+      <div className="slip-top">
+        <span className="slip-token">TOKEN #{appointmentNo}</span>
+        <div className="badges-row">
+          {visitType === 'video' && <span className="video-tag">VIDEO</span>}
+          <span
+            className="status-badge"
+            style={{ backgroundColor: badgeColor }}
+          >
+            {status}
+          </span>
+        </div>
       </div>
 
-      <div className="ticket-main-col">
-        <div className="ticket-doctor-row">
-          <h3 className="doctor-name">{doctorName}</h3>
-          <div className="badges-row">
-            {visitType === 'video' && <span className="video-tag">VIDEO</span>}
-            <span
-              className="status-badge"
-              style={{ backgroundColor: badgeColor }}
-            >
-              {status}
-            </span>
+      <div className="slip-body">
+        <h3 className="doctor-name">{doctorName}</h3>
+        <div className="slip-grid">
+          <div>
+            <span className="detail-label">Date</span>
+            <strong>{formatDate(date)}</strong>
+          </div>
+          <div>
+            <span className="detail-label">Time</span>
+            <strong>{timeSlot}</strong>
+          </div>
+          <div>
+            <span className="detail-label">Mode</span>
+            <strong style={{ textTransform: 'capitalize' }}>{visitType}</strong>
           </div>
         </div>
-        <div className="ticket-meta">
-          Visit Mode:{' '}
-          <strong style={{ textTransform: 'capitalize' }}>{visitType}</strong>
-        </div>
       </div>
 
-      <div className="ticket-action-col">
-        <div className="fee-text">₹{fee}</div>
+      <div className="slip-perforation" />
+
+      <div className="slip-footer">
+        <div>
+          <span className="detail-label">Consultation Fee</span>
+          <span className="fee-text">₹{fee}</span>
+        </div>
         {status === 'booked' && onCancel && (
           <button
             type="button"

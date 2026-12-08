@@ -13,47 +13,45 @@ function App() {
   return (
     <AuthProvider>
       <BrowserRouter>
-        <div className="app-shell">
+        <div className="page-backdrop">
           <NavBar />
-          <main className="app-main">
-            <div className="app-container">
-              <Routes>
-                <Route path="/" element={<LoginPage />} />
-                <Route
-                  path="/book"
-                  element={
-                    <ProtectedRoute>
-                      <BookAppointmentPage />
-                    </ProtectedRoute>
-                  }
-                />
-                <Route
-                  path="/my-appointments"
-                  element={
-                    <ProtectedRoute>
-                      <MyAppointmentsPage />
-                    </ProtectedRoute>
-                  }
-                />
-                <Route
-                  path="/doctor"
-                  element={
-                    <ProtectedRoute allowedRoles={['doctor']}>
-                      <Suspense
-                        fallback={
-                          <div className="empty-state">
-                            Loading doctor tools…
-                          </div>
-                        }
-                      >
-                        <DoctorPanel />
-                      </Suspense>
-                    </ProtectedRoute>
-                  }
-                />
-                <Route path="*" element={<Navigate to="/" replace />} />
-              </Routes>
-            </div>
+          <main className="app-container">
+            <Routes>
+              <Route path="/" element={<LoginPage />} />
+              <Route
+                path="/book"
+                element={
+                  <ProtectedRoute>
+                    <BookAppointmentPage />
+                  </ProtectedRoute>
+                }
+              />
+              <Route
+                path="/my-appointments"
+                element={
+                  <ProtectedRoute>
+                    <MyAppointmentsPage />
+                  </ProtectedRoute>
+                }
+              />
+              <Route
+                path="/doctor"
+                element={
+                  <ProtectedRoute allowedRoles={['doctor']}>
+                    <Suspense
+                      fallback={
+                        <div className="empty-state">
+                          Loading doctor tools…
+                        </div>
+                      }
+                    >
+                      <DoctorPanel />
+                    </Suspense>
+                  </ProtectedRoute>
+                }
+              />
+              <Route path="*" element={<Navigate to="/" replace />} />
+            </Routes>
           </main>
         </div>
       </BrowserRouter>

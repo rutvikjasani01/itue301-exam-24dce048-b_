@@ -12,78 +12,69 @@ function NavBar() {
   };
 
   return (
-    <aside className="sidebar">
-      <div className="sidebar-top">
-        <Link to={token ? '/my-appointments' : '/'} className="sidebar-brand">
+    <header className="dock-wrapper">
+      <div className="floating-dock">
+        <Link to={token ? '/my-appointments' : '/'} className="dock-brand">
           <span className="brand-cross">+</span>
-          <div>
-            <div className="brand-title">MediSlot</div>
-            <div className="brand-sub">OPD Desk</div>
-          </div>
+          <span>MediSlot</span>
         </Link>
 
-        <nav className="sidebar-nav">
+        <nav className="dock-links">
           {!token ? (
             <Link
               to="/"
-              className={`side-link ${location.pathname === '/' ? 'active' : ''}`}
+              className={`dock-pill ${location.pathname === '/' ? 'active' : ''}`}
             >
-              Portal Sign In
+              Sign In
             </Link>
           ) : (
             <>
               <Link
                 to="/my-appointments"
-                className={`side-link ${
+                className={`dock-pill ${
                   location.pathname === '/my-appointments' ? 'active' : ''
                 }`}
               >
-                My Appointments
+                My Visits
               </Link>
               <Link
                 to="/book"
-                className={`side-link ${
+                className={`dock-pill ${
                   location.pathname === '/book' ? 'active' : ''
                 }`}
               >
-                Book a Slot
+                Book Slot
               </Link>
               {role === 'doctor' && (
                 <Link
                   to="/doctor"
-                  className={`side-link ${
+                  className={`dock-pill ${
                     location.pathname === '/doctor' ? 'active' : ''
                   }`}
                 >
-                  Doctor Panel
+                  Doctor Desk
                 </Link>
               )}
             </>
           )}
         </nav>
-      </div>
 
-      {token && (
-        <div className="sidebar-footer">
-          <div className="user-badge">
-            <div className="user-avatar">
-              {(user?.name || 'U').charAt(0).toUpperCase()}
-            </div>
-            <div>
-              <div className="user-name">{user?.name}</div>
-              <div className="user-role">{role}</div>
-            </div>
+        {token && (
+          <div className="dock-user">
+            <span className="dock-user-chip">
+              {user?.name} ({role})
+            </span>
+            <button
+              type="button"
+              className="dock-logout"
+              onClick={handleLogout}
+            >
+              Exit
+            </button>
           </div>
-          <button
-            type="button"
-            className="side-logout"
-            onClick={handleLogout}
-          >
-            Sign Out
-          </button>
-        </div>
-      )}
-    </aside>
+        )}
+      </div>
+    </header>
   );
 }
 

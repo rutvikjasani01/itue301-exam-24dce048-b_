@@ -172,7 +172,7 @@ This API reaches **Richardson Maturity Model Level 2** because it models distinc
 | Build Version | Main JS Bundle (`dist/assets/index-*.js`) | Separate `DoctorPanel` Chunk |
 |---|---|---|
 | Before `React.lazy` (eager import) | `176.34 kB` (`gzip: 56.95 kB`) | None (bundled in main chunk) |
-| After `React.lazy` + `Suspense` | `180.74 kB` (`gzip: 58.36 kB`) | `DoctorPanel-De_NUBKS.js` (`0.43 kB`, `gzip: 0.28 kB`) |
+| After `React.lazy` + `Suspense` | `180.60 kB` (`gzip: 58.30 kB`) | `DoctorPanel-CAn8Nkls.js` (`0.43 kB`, `gzip: 0.28 kB`) |
 
 `DoctorPanel` is split into its own chunk so patients who never visit `/doctor` do not download doctor-only code on initial load.
 

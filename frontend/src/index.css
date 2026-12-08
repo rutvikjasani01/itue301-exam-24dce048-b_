@@ -3,13 +3,13 @@
   --teal-dark: #084045;
   --teal-soft: #e6f2f3;
   --coral: #d96b43;
-  --bg: #faf8f5;
+  --bg: #f6f2eb;
   --surface: #ffffff;
   --text: #1e292b;
   --muted: #5c6b6e;
-  --border: #e5dfd5;
+  --border: #e2dacd;
   --danger: #b42318;
-  --radius: 10px;
+  --radius: 12px;
 }
 
 * {
@@ -30,144 +30,120 @@ a {
   text-decoration: none;
 }
 
-/* App Shell: Left Sidebar + Main Content */
-.app-shell {
-  display: flex;
+.page-backdrop {
   min-height: 100vh;
+  background: radial-gradient(circle at top right, #e7f0ef 0%, var(--bg) 45%);
 }
 
-.sidebar {
-  width: 240px;
-  background: var(--teal);
-  color: #fff;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  padding: 22px 16px;
-  border-right: 4px solid var(--coral);
+/* Floating Pill Dock Navigation */
+.dock-wrapper {
+  padding: 18px 16px 6px;
   position: sticky;
   top: 0;
-  height: 100vh;
-  flex-shrink: 0;
+  z-index: 20;
 }
 
-.sidebar-brand {
+.floating-dock {
+  max-width: 980px;
+  margin: 0 auto;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 8px 14px;
   display: flex;
   align-items: center;
-  gap: 10px;
-  margin-bottom: 28px;
-  padding: 4px 6px;
+  justify-content: space-between;
+  gap: 12px;
+  box-shadow: 0 8px 24px rgba(13, 92, 99, 0.08);
+  flex-wrap: wrap;
+}
+
+.dock-brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 800;
+  font-size: 1.08rem;
+  color: var(--teal-dark);
+  padding-left: 4px;
 }
 
 .brand-cross {
-  width: 32px;
-  height: 32px;
-  border-radius: 8px;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
   background: var(--coral);
   color: #fff;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   font-weight: 800;
-  font-size: 1.2rem;
+  font-size: 1.05rem;
 }
 
-.brand-title {
-  font-size: 1.15rem;
-  font-weight: 700;
-  line-height: 1.1;
-}
-
-.brand-sub {
-  font-size: 0.75rem;
-  color: #b7d7da;
-}
-
-.sidebar-nav {
+.dock-links {
   display: flex;
-  flex-direction: column;
-  gap: 6px;
+  align-items: center;
+  gap: 4px;
+  background: var(--bg);
+  padding: 4px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
 }
 
-.side-link {
-  padding: 10px 12px;
-  border-radius: 8px;
-  font-size: 0.92rem;
+.dock-pill {
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 0.88rem;
   font-weight: 600;
-  color: #d6ecee;
+  color: var(--muted);
   transition: background-color 0.15s, color 0.15s;
 }
 
-.side-link:hover,
-.side-link.active {
-  background: rgba(255, 255, 255, 0.16);
+.dock-pill:hover {
+  color: var(--teal-dark);
+}
+
+.dock-pill.active {
+  background: var(--teal);
   color: #fff;
 }
 
-.sidebar-footer {
-  border-top: 1px solid rgba(255, 255, 255, 0.18);
-  padding-top: 16px;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-.user-badge {
+.dock-user {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
 }
 
-.user-avatar {
-  width: 34px;
-  height: 34px;
-  border-radius: 50%;
-  background: var(--coral);
-  color: #fff;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+.dock-user-chip {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--teal-dark);
+  background: var(--teal-soft);
+  padding: 5px 10px;
+  border-radius: 999px;
+}
+
+.dock-logout {
+  background: #fff;
+  border: 1px solid var(--border);
+  color: var(--danger);
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 0.82rem;
   font-weight: 700;
-  flex-shrink: 0;
-}
-
-.user-name {
-  font-size: 0.9rem;
-  font-weight: 600;
-}
-
-.user-role {
-  font-size: 0.75rem;
-  text-transform: uppercase;
-  color: #fde68a;
-  letter-spacing: 0.04em;
-}
-
-.side-logout {
-  width: 100%;
-  padding: 8px 12px;
-  border-radius: 6px;
-  border: 1px solid rgba(255, 255, 255, 0.35);
-  background: transparent;
-  color: #fff;
-  font-size: 0.86rem;
-  font-weight: 600;
   cursor: pointer;
 }
 
-.side-logout:hover {
-  background: rgba(255, 255, 255, 0.14);
-}
-
-.app-main {
-  flex: 1;
-  min-width: 0;
+.dock-logout:hover {
+  background: #fef2f2;
 }
 
 .app-container {
-  max-width: 960px;
+  max-width: 980px;
   margin: 0 auto;
-  padding: 32px 24px 56px;
+  padding: 22px 16px 56px;
 }
 
 /* Split Layouts */
@@ -229,11 +205,11 @@ a {
 .summary-receipt {
   background: var(--surface);
   border: 1px solid var(--border);
-  border-top: 4px solid var(--teal);
+  border-top: 4px solid var(--coral);
   border-radius: var(--radius);
   padding: 22px;
   position: sticky;
-  top: 24px;
+  top: 86px;
 }
 
 .summary-receipt h2 {
@@ -296,7 +272,7 @@ a {
   width: 100%;
   padding: 10px 12px;
   border: 1px solid var(--border);
-  border-radius: 6px;
+  border-radius: 8px;
   font-size: 0.94rem;
   background: #fff;
   color: var(--text);
@@ -340,7 +316,7 @@ a {
   padding: 9px 6px;
   border: 1px solid var(--border);
   background: var(--bg);
-  border-radius: 6px;
+  border-radius: 8px;
   font-size: 0.88rem;
   font-weight: 600;
   color: var(--text);
@@ -368,7 +344,7 @@ a {
 
 .visit-card {
   border: 1px solid var(--border);
-  border-radius: 6px;
+  border-radius: 8px;
   padding: 10px 12px;
   cursor: pointer;
   display: flex;
@@ -385,7 +361,7 @@ a {
 .doctor-preview {
   background: var(--bg);
   border: 1px solid var(--border);
-  border-radius: 6px;
+  border-radius: 8px;
   padding: 9px 12px;
   margin-top: 8px;
   display: flex;
@@ -418,7 +394,7 @@ a {
   justify-content: center;
   padding: 10px 18px;
   border: none;
-  border-radius: 6px;
+  border-radius: 8px;
   font-size: 0.92rem;
   font-weight: 600;
   cursor: pointer;
@@ -468,7 +444,7 @@ a {
 .fee-summary {
   background: var(--teal-soft);
   border: 1px solid #b8dce0;
-  border-radius: 6px;
+  border-radius: 8px;
   padding: 12px 14px;
   margin: 16px 0;
   font-size: 1.05rem;
@@ -488,7 +464,7 @@ a {
 /* Alerts */
 .alert {
   padding: 12px 14px;
-  border-radius: 6px;
+  border-radius: 8px;
   margin-bottom: 16px;
   font-size: 0.9rem;
 }
@@ -511,7 +487,7 @@ a {
   gap: 14px;
   flex-wrap: wrap;
   align-items: flex-end;
-  margin-bottom: 18px;
+  margin-bottom: 20px;
   background: var(--surface);
   padding: 14px 16px;
   border: 1px solid var(--border);
@@ -531,72 +507,95 @@ a {
   margin-bottom: 4px;
 }
 
-/* Visit Schedule Ticket List */
+/* Perforated Clinic Slip Cards */
 .ticket-list {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 18px;
 }
 
-.visit-ticket {
+.clinic-slip {
   background: var(--surface);
   border: 1px solid var(--border);
-  border-left: 6px solid var(--teal);
+  border-top: 4px solid var(--teal);
   border-radius: var(--radius);
-  padding: 16px 20px;
-  display: grid;
-  grid-template-columns: 160px 1fr auto;
-  gap: 18px;
-  align-items: center;
-}
-
-.ticket-time-col {
-  border-right: 1px dashed var(--border);
-  padding-right: 14px;
-}
-
-.ticket-slot {
-  font-size: 1.25rem;
-  font-weight: 800;
-  color: var(--teal-dark);
-  font-variant-numeric: tabular-nums;
-}
-
-.ticket-date {
-  font-size: 0.86rem;
-  font-weight: 600;
-  color: var(--text);
-}
-
-.ticket-no {
-  font-size: 0.74rem;
-  color: var(--muted);
-  margin-top: 2px;
-  font-variant-numeric: tabular-nums;
-}
-
-.ticket-main-col {
+  overflow: hidden;
   display: flex;
   flex-direction: column;
-  gap: 6px;
 }
 
-.ticket-doctor-row {
+.slip-top {
+  padding: 14px 18px 10px;
   display: flex;
-  align-items: center;
   justify-content: space-between;
-  gap: 10px;
-  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  background: #fcfaf7;
+  border-bottom: 1px solid var(--border);
+}
+
+.slip-token {
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.slip-body {
+  padding: 16px 18px;
 }
 
 .doctor-name {
-  font-size: 1.08rem;
+  font-size: 1.12rem;
   font-weight: 700;
+  color: var(--teal-dark);
+  margin-bottom: 12px;
 }
 
-.ticket-meta {
-  font-size: 0.86rem;
+.slip-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  font-size: 0.88rem;
+}
+
+.detail-label {
   color: var(--muted);
+  font-size: 0.74rem;
+  display: block;
+}
+
+.slip-perforation {
+  position: relative;
+  border-top: 2px dashed var(--border);
+  margin: 0 12px;
+}
+
+.slip-perforation::before,
+.slip-perforation::after {
+  content: '';
+  position: absolute;
+  top: -9px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--bg);
+  border: 1px solid var(--border);
+}
+
+.slip-perforation::before {
+  left: -21px;
+}
+
+.slip-perforation::after {
+  right: -21px;
+}
+
+.slip-footer {
+  padding: 14px 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
 }
 
 .badges-row {
@@ -610,7 +609,7 @@ a {
   display: inline-block;
   padding: 4px 10px;
   border-radius: 999px;
-  font-size: 0.76rem;
+  font-size: 0.75rem;
   font-weight: 700;
   text-transform: capitalize;
   color: #fff;
@@ -626,13 +625,6 @@ a {
   color: #92400e;
   border: 1px solid #fde68a;
   letter-spacing: 0.04em;
-}
-
-.ticket-action-col {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: 8px;
 }
 
 .fee-text {
@@ -652,7 +644,7 @@ a {
   padding: 9px;
   border: 1px solid var(--border);
   background: var(--bg);
-  border-radius: 6px;
+  border-radius: 8px;
   font-weight: 600;
   cursor: pointer;
 }
@@ -672,61 +664,15 @@ a {
   border-radius: var(--radius);
 }
 
-@media (max-width: 820px) {
-  .app-shell {
-    flex-direction: column;
-  }
-
-  .sidebar {
-    width: 100%;
-    height: auto;
-    position: static;
-    border-right: none;
-    border-bottom: 3px solid var(--coral);
-    padding: 14px 16px;
-  }
-
-  .sidebar-brand {
-    margin-bottom: 12px;
-  }
-
-  .sidebar-nav {
-    flex-direction: row;
-    flex-wrap: wrap;
-  }
-
-  .sidebar-footer {
-    flex-direction: row;
-    align-items: center;
-    justify-content: space-between;
-    margin-top: 10px;
-  }
-
-  .side-logout {
-    width: auto;
+@media (max-width: 760px) {
+  .floating-dock {
+    border-radius: 16px;
+    justify-content: center;
   }
 
   .split-layout,
   .booking-layout {
     grid-template-columns: 1fr;
-  }
-
-  .visit-ticket {
-    grid-template-columns: 1fr;
-    gap: 10px;
-  }
-
-  .ticket-time-col {
-    border-right: none;
-    border-bottom: 1px dashed var(--border);
-    padding-right: 0;
-    padding-bottom: 8px;
-  }
-
-  .ticket-action-col {
-    flex-direction: row;
-    justify-content: space-between;
-    align-items: center;
   }
 
   .slot-grid {
